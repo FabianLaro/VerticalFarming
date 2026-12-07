@@ -101,7 +101,7 @@ export default function App() {
         <nav aria-label="Bereiche">{stages.map(item => <button type="button" key={item.id} onClick={() => { setStep(null); navigate(item.id) }} aria-current={stage === item.id ? 'page' : undefined}>{item.label}</button>)}</nav>
         <div className="atlas-actions">
           <button type="button" aria-label="Quellen" onClick={() => setSource('all')}><BookOpen size={18} /><span>Quellen</span></button>
-          <button type="button" className="atlas-primary atlas-tour-button" onClick={() => { if (step === null) { returnStage.current = stage; goToStep(0) } else endTour() }}><MonitorPlay size={18} /><span>{step === null ? 'Vortrag starten' : 'Vortrag beenden'}</span></button>
+          <button type="button" className="atlas-primary atlas-tour-button" aria-label={step === null ? 'Vortrag starten' : 'Vortrag beenden'} onClick={() => { if (step === null) { returnStage.current = stage; goToStep(0) } else endTour() }}><MonitorPlay size={18} /><span>{step === null ? 'Vortrag starten' : 'Vortrag beenden'}</span></button>
         </div>
       </div>
     </header>

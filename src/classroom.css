@@ -46,3 +46,11 @@
   .atlas-hero-copy { padding:clamp(20px,2.4vw,36px) }
   .atlas-hero h1 { font-size:clamp(32px,3.8vw,56px) }
 }
+@media screen and (max-width:950px) {
+  .atlas-app .atlas-header-inner { grid-template-columns:minmax(0,1fr) auto; gap:0 6px; padding-top:6px; min-height:0 }
+  .atlas-app .atlas-header nav { grid-row:2; grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+@media screen and (max-width:380px) {
+  .atlas-app .atlas-tour-button span { display:none }
+  .atlas-app .atlas-actions .atlas-tour-button { width:42px; padding:6px }
+}
