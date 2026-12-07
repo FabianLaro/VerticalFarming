@@ -1,0 +1,48 @@
+.atlas-app { --paper:#f4f3ec; --green:#173c38; --highlight:#deed99 }
+.lesson-guide { display:grid; grid-template-columns:minmax(170px,.65fr) 2fr; gap:28px; padding:18px 24px; margin:0 0 20px; background:#e4eadc; border-left:5px solid #47755a; align-items:center }
+.lesson-guide small,.reading-grid small { display:block; font-size:.76rem; font-weight:700; color:#405c4e }
+.lesson-guide strong { display:block; margin-top:4px; font-size:1.26rem }
+.lesson-guide p { margin:0 0 5px; line-height:1.45 }
+.research-page { max-width:1100px; margin:auto; padding:clamp(16px,3vw,44px); border:1px solid var(--line); background:var(--surface) }
+.research-page h1 { font-size:clamp(2.4rem,5vw,4.4rem); max-width:20ch }
+.research-page header p { margin-top:16px; max-width:72ch }
+.reading-grid,.note-grid,.choice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:22px 0 }
+.reading-grid article,.choice-grid article { background:#e8eddf; padding:clamp(18px,2.4vw,36px); border-top:3px solid #5b7c61 }
+.reading-grid h2,.choice-grid h2 { margin:10px 0 }
+.reading-grid a { display:inline-block; margin-top:16px; color:#184638; font-weight:750 }
+.note-grid label { display:grid; gap:5px; font-weight:700 }
+.note-grid textarea { width:100%; min-width:0; border:1px solid #95ab99; padding:10px; border-radius:4px; font:inherit; font-weight:400; resize:vertical; background:white }
+.presenting .atlas-tour { background:#193d34; color:white; padding:clamp(16px,2.4vw,32px); border:0; gap:18px }
+.presenting .atlas-tour strong { font-family:Georgia,serif; font-size:clamp(1.7rem,3.8vw,3.7rem); font-weight:400; line-height:1.08 }
+.presenting .atlas-tour p { margin-top:7px; color:#e0e9ce }
+.presenting .atlas-tour-controls button { background:#e4eec2; color:#17362c }
+.lecture-slide { padding:clamp(18px,3.5vw,48px); background:var(--surface); border:1px solid var(--line); font-size:clamp(1.1rem,1.9vw,1.7rem); line-height:1.45 }
+.opening-slide { display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(16px,4vw,64px); align-items:center }
+.opening-slide img { width:100%; height:auto; border-radius:8px }
+.opening-slide strong,.lecture-data strong { font:normal clamp(3rem,6vw,6rem)/1 Georgia,serif; color:#204e3c }
+.lecture-data small { font-size:.45em }
+.lecture-data p,.opening-slide p,.closing-slide p { margin:8px 0 18px }
+.choice-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.choice-grid b { font:normal 2.8rem Georgia,serif; color:#4e7056 }
+.closing-slide h2,.closing-slide h3 { margin:0 0 10px }
+.presenting .site-study > :not(.atlas-hero):not(.atlas-site-grid):not(.atlas-site-detail),.presenting .atlas-hero-copy,.presenting .atlas-footer { display:none }
+.presenting .atlas-hero { display:block; max-width:900px; margin:auto }
+.presenting .atlas-model-picture { max-height:50vh }
+.presenting .atlas-model-picture img { width:100%; height:100%; object-fit:contain }
+@media(max-width:800px) {
+  .atlas-header nav { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .atlas-header nav button { padding-inline:3px; font-size:clamp(11px,3vw,14px) }
+  .lesson-guide,.opening-slide,.reading-grid,.note-grid,.choice-grid { grid-template-columns:1fr; gap:12px }
+  .lesson-guide { padding:14px }
+}
+.closing-slide ul { margin:12px 0 24px; padding-left:1.35em }
+.closing-slide li+li { margin-top:.4em }
+@media screen and (min-width:1100px) {
+  .atlas-app:not(.presenting) .atlas-main { display:grid; grid-template-columns:215px minmax(0,1fr); align-items:start; gap:0 24px }
+  .atlas-app:not(.presenting) .atlas-main > * { grid-column:2; min-width:0 }
+  .atlas-app:not(.presenting) .atlas-main > .lesson-guide { grid-column:1; grid-row:1 / span 12; display:block; position:sticky; top:90px; padding:22px 18px; border-left:0; border-top:4px solid #47755a }
+  .lesson-guide strong { font-family:Georgia,serif; font-weight:400; font-size:1.7rem; line-height:1.12; margin:9px 0 16px }
+  .lesson-guide p { margin-bottom:16px }
+  .atlas-hero-copy { padding:clamp(20px,2.4vw,36px) }
+  .atlas-hero h1 { font-size:clamp(32px,3.8vw,56px) }
+}

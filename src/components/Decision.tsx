@@ -16,6 +16,7 @@ const STORAGE_KEY = 'stadtlabor2040-decision-v1'
 const LEGACY_GENERATED_KEY = 'stadtlabor2040-decision-generated-v1'
 const GENERATED_KEY = 'stadtlabor2040-decision-generated-v2'
 const QUESTIONNAIRE_KEY = 'stadtlabor2040-funding-answers-v1'
+const ACTIVE_BRIEF_KEY = 'stadtlabor-last-brief'
 const MAX_BRIEF_HEIGHT = 273 * 96 / 25.4
 
 function measureBrief(): number | null {
@@ -62,6 +63,14 @@ function initialState(storageKey: string, fallback = INITIAL_DECISION): { draft:
     }
   } catch { /* Local storage is optional, including in private browsing. */ }
   return { draft: structuredClone(fallback), confirmed: true }
+}
+
+export function readPresentationDraft(): DecisionState | undefined {
+  try {
+    const active = localStorage.getItem(ACTIVE_BRIEF_KEY)
+    const key = active === STORAGE_KEY ? STORAGE_KEY : GENERATED_KEY
+    if (localStorage.getItem(key)) return initialState(key).draft
+  } catch { /* Start without a saved recommendation. */ }
 }
 
 interface DecisionProps {
@@ -133,7 +142,7 @@ function DecisionEditor({ input, result, onSource, generated, discussion, onDraf
 
   useEffect(() => {
     onDraftChange?.(state)
-    try { localStorage.setItem(storageKey, JSON.stringify({ ...state, optionReviewed: confirmed })); setSaved(true) }
+    try { localStorage.setItem(storageKey, JSON.stringify({ ...state, optionReviewed: confirmed })); localStorage.setItem(ACTIVE_BRIEF_KEY, storageKey); setSaved(true) }
     catch { setSaved(false) }
   }, [state, confirmed, storageKey, onDraftChange])
 
@@ -277,9 +286,10 @@ export function readFundingSession(): Session {
   }
 }
 
-export function Decision({ session, setSession, ...props }: DecisionProps & { session: Session; setSession: Dispatch<SetStateAction<Session>> }) {
+export function Decision({ session, setSession, onPresentationDraft, ...props }: DecisionProps & { onPresentationDraft: (draft?: DecisionState) => void; session: Session; setSession: Dispatch<SetStateAction<Session>> }) {
   const [manual, setManual] = useState(false)
   const [latestDraft, setLatestDraft] = useState<DecisionState>()
+  useEffect(() => { if (!manual && latestDraft) onPresentationDraft(latestDraft) }, [latestDraft, manual, onPresentationDraft])
   const evaluatedInput = session.scenario ?? props.input
   const questionInput = session.changes ? { ...evaluatedInput, ...session.changes } : evaluatedInput
   const outcome = session.complete ? evaluateFunding(session.answers, evaluatedInput, session.review) : null
@@ -327,6 +337,7 @@ export function Decision({ session, setSession, ...props }: DecisionProps & { se
       localStorage.removeItem(GENERATED_KEY)
       localStorage.removeItem(LEGACY_GENERATED_KEY)
     } catch { /* The in-memory state can still be reset. */ }
+    onPresentationDraft(undefined)
     setLatestDraft(undefined)
     setSession(newSession())
     requestAnimationFrame(() => document.getElementById('funding-question-title')?.focus())
@@ -352,7 +363,7 @@ export function Decision({ session, setSession, ...props }: DecisionProps & { se
 
   if (manual) return <>
     <div className="funding-manual-nav no-print"><button type="button" className="atlas-text" onClick={() => setManual(false)}>Zum Fragenkatalog</button></div>
-    <DecisionEditor key="manual" {...props} />
+    <DecisionEditor key="manual" onDraftChange={onPresentationDraft} {...props} />
   </>
   return <>
     {outcome ? <>
